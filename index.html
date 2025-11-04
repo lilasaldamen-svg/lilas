@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المجموعة الشمسية - رحلة في الفضاء</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ffab00;
+            --dark: #0d1028;
+            --light: #e8eaf6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="2" fill="white"/><circle cx="20" cy="30" r="1" fill="white"/><circle cx="80" cy="40" r="1" fill="white"/><circle cx="40" cy="70" r="1" fill="white"/><circle cx="70" cy="20" r="1" fill="white"/></svg>');
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: rgba(13, 16, 40, 0.9);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: var(--accent);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 0.5rem auto;
+        }
+        
+        .planets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .planet-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .planet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .planet-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .planet-info {
+            padding: 1.5rem;
+        }
+        
+        .planet-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        
+        .quiz-section {
+            background-color: rgba(26, 35, 126, 0.2);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 3rem;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .question {
+            background-color: rgba(57, 73, 171, 0.3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .options {
+            margin-top: 1rem;
+        }
+        
+        .option {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .option:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .option input {
+            margin-left: 0.5rem;
+        }
+        
+        .submit-btn {
+            display: block;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #ffb300;
+        }
+        
+        .result {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(57, 73, 171, 0.3);
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .result h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        footer {
+            background-color: var(--primary);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .planets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>المجموعة الشمسية</h1>
+        <p class="subtitle">استكشف عجائب نظامنا الشمسي من خلال هذا الموقع التفاعلي، وتحدى نفسك باختبار معرفي مكون من 12 سؤال حول الكواكب والفضاء</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#planets">الكواكب</a></li>
+            <li><a href="#sun">الشمس</a></li>
+            <li><a href="#quiz">الاختبار</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="planets">
+            <h2 class="section-title">كواكب المجموعة الشمسية</h2>
+            <div class="planets-grid">
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #8c7853;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">عطارد</h3>
+                        <p>أصغر كوكب في نظامنا الشمسي وأقربها إلى الشمس. يتميز بغياب الغلاف الجوي تقريبًا وسطحه المليء بالفوهات.</p>
+                    </div>
+                </div>
+                
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #e39e54;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">الزهرة</h3>
+                        <p>ثاني كوكب من حيث البعد عن الشمس، ويشبه الأرض في الحجم والتركيب. يتميز بغلاف جوي سميك وسام ودرجات حرارة عالية.</p>
+                    </div>
+                </div>
+                
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #6b93d6;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">الأرض</h3>
+                        <p>الكوكب الثالث من الشمس، والكوكب الوحيد المعروف بوجود حياة عليه. يتميز بوجود الماء السائل وغلاف جوي مناسب للحياة.</p>
+                    </div>
+                </div>
+                
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #c1440e;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">المريخ</h3>
+                        <p>الكوكب الأحمر، رابع كوكب من الشمس. يتميز بوجود قطبين جليديين وفوهات بركانية كبيرة مثل أوليمبوس مونس.</p>
+                    </div>
+                </div>
+                
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #e3b454;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">المشتري</h3>
+                        <p>أكبر كوكب في نظامنا الشمسي، عملاق غازي يتميز بالحجم الهائل والعاصفة الحمراء العظيمة.</p>
+                    </div>
+                </div>
+                
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #fad5a5;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">زحل</h3>
+                        <p>ثاني أكبر كوكب في النظام الشمسي، مشهور بحلقاته المميزة المكونة من الجليد والصخور.</p>
+                    </div>
+                </div>
+                
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #4fd0e7;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">أورانوس</h3>
+                        <p>كوكب جليدي عملاق، يتميز بدورانه الجانبي الفريد حيث تدور محوره بشكل أفقي تقريبًا.</p>
+                    </div>
+                </div>
+                
+                <div class="planet-card">
+                    <div class="planet-image" style="background-color: #4b70dd;"></div>
+                    <div class="planet-info">
+                        <h3 class="planet-name">نبتون</h3>
+                        <p>أبعد كوكب عن الشمس، عملاق جليدي يتميز بلونه الأزرق ورياحه القوية التي تصل سرعتها إلى 2000 كم/ساعة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sun">
+            <h2 class="section-title">الشمس - قلب نظامنا الشمسي</h2>
+            <div style="background: linear-gradient(135deg, #ff9800, #ff5722); padding: 2rem; border-radius: 10px; text-align: center;">
+                <p style="font-size: 1.2rem;">الشمس هي نجم متوسط الحجم يقع في مركز نظامنا الشمسي. تشكل حوالي 99.86% من كتلة النظام الشمسي. تمد الشمس الأرض بالحرارة والضوء الضروريين للحياة. تبلغ درجة حرارة سطح الشمس حوالي 5500 درجة مئوية، بينما تصل في مركزها إلى 15 مليون درجة مئوية.</p>
+            </div>
+        </section>
+        
+        <section id="quiz" class="quiz-section">
+            <h2 class="section-title">اختبر معرفتك بالمجموعة الشمسية</h2>
+            <div class="quiz-container">
+                <form id="solar-system-quiz">
+                    <div class="question">
+                        <div class="question-number">السؤال 1: ما هو الكوكب الأقرب إلى الشمس؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q1" value="a"> أ) الزهرة</label>
+                            <label class="option"><input type="radio" name="q1" value="b"> ب) عطارد</label>
+                            <label class="option"><input type="radio" name="q1" value="c"> ج) الأرض</label>
+                            <label class="option"><input type="radio" name="q1" value="d"> د) المريخ</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 2: أي كوكب يطلق عليه اسم "الكوكب الأحمر"؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q2" value="a"> أ) المشتري</label>
+                            <label class="option"><input type="radio" name="q2" value="b"> ب) الزهرة</label>
+                            <label class="option"><input type="radio" name="q2" value="c"> ج) المريخ</label>
+                            <label class="option"><input type="radio" name="q2" value="d"> د) نبتون</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 3: ما هو أكبر كوكب في المجموعة الشمسية؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q3" value="a"> أ) الأرض</label>
+                            <label class="option"><input type="radio" name="q3" value="b"> ب) زحل</label>
+                            <label class="option"><input type="radio" name="q3" value="c"> ج) المشتري</label>
+                            <label class="option"><input type="radio" name="q3" value="d"> د) نبتون</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 4: أي كوكب يتميز بحلقاته البارزة؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q4" value="a"> أ) أورانوس</label>
+                            <label class="option"><input type="radio" name="q4" value="b"> ب) المريخ</label>
+                            <label class="option"><input type="radio" name="q4" value="c"> ج) زحل</label>
+                            <label class="option"><input type="radio" name="q4" value="d"> د) المشتري</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 5: ما هو الكوكب الوحيد الذي توجد عليه حياة معروفة؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q5" value="a"> أ) المريخ</label>
+                            <label class="option"><input type="radio" name="q5" value="b"> ب) الأرض</label>
+                            <label class="option"><input type="radio" name="q5" value="c"> ج) الزهرة</label>
+                            <label class="option"><input type="radio" name="q5" value="d"> د) عطارد</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 6: أي كوكب يدور على جانبه (محوره مائل بشدة)؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q6" value="a"> أ) نبتون</label>
+                            <label class="option"><input type="radio" name="q6" value="b"> ب) أورانوس</label>
+                            <label class="option"><input type="radio" name="q6" value="c"> ج) زحل</label>
+                            <label class="option"><input type="radio" name="q6" value="d"> د) المشتري</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 7: ما هو أبعد كوكب عن الشمس؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q7" value="a"> أ) أورانوس</label>
+                            <label class="option"><input type="radio" name="q7" value="b"> ب) نبتون</label>
+                            <label class="option"><input type="radio" name="q7" value="c"> ج) بلوتو</label>
+                            <label class="option"><input type="radio" name="q7" value="d"> د) زحل</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 8: أي كوكب يسمى "توأم الأرض" بسبب تشابهه في الحجم والكتلة؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q8" value="a"> أ) المريخ</label>
+                            <label class="option"><input type="radio" name="q8" value="b"> ب) الزهرة</label>
+                            <label class="option"><input type="radio" name="q8" value="c"> ج) عطارد</label>
+                            <label class="option"><input type="radio" name="q8" value="d"> د) نبتون</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 9: ما هو الكوكب الأصغر في المجموعة الشمسية؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q9" value="a"> أ) المريخ</label>
+                            <label class="option"><input type="radio" name="q9" value="b"> ب) عطارد</label>
+                            <label class="option"><input type="radio" name="q9" value="c"> ج) بلوتو</label>
+                            <label class="option"><input type="radio" name="q9" value="d"> د) الأرض</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 10: أي كوكب يتميز بـ"البقعة الحمراء العظيمة"؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q10" value="a"> أ) المشتري</label>
+                            <label class="option"><input type="radio" name="q10" value="b"> ب) المريخ</label>
+                            <label class="option"><input type="radio" name="q10" value="c"> ج) زحل</label>
+                            <label class="option"><input type="radio" name="q10" value="d"> د) نبتون</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 11: ما هي المادة الرئيسية التي تتكون منها الشمس؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q11" value="a"> أ) الهيدروجين والهيليوم</label>
+                            <label class="option"><input type="radio" name="q11" value="b"> ب) الأكسجين والنيتروجين</label>
+                            <label class="option"><input type="radio" name="q11" value="c"> ج) الحديد والنيكل</label>
+                            <label class="option"><input type="radio" name="q11" value="d"> د) السيليكون والأكسجين</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-number">السؤال 12: كم يبلغ عدد الكواكب في نظامنا الشمسي؟</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q12" value="a"> أ) 7</label>
+                            <label class="option"><input type="radio" name="q12" value="b"> ب) 8</label>
+                            <label class="option"><input type="radio" name="q12" value="c"> ج) 9</label>
+                            <label class="option"><input type="radio" name="q12" value="d"> د) 10</label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="submit-btn" onclick="calculateScore()">تصحيح الإجابات</button>
+                </form>
+                
+                <div class="result" id="quiz-result">
+                    <h3>نتيجة الاختبار</h3>
+                    <p>لقد حصلت على <span class="score" id="score">0</span> من أصل 12</p>
+                    <p id="result-message"></p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2023 موقع المجموعة الشمسية - جميع الحقوق محفوظة</p>
+        <p>مصمم خصيصًا لطلاب المرحلة الثانوية</p>
+    </footer>
+
+    <script>
+        function calculateScore() {
+            // الإجابات الصحيحة
+            const correctAnswers = {
+                q1: "b",
+                q2: "c",
+                q3: "c",
+                q4: "c",
+                q5: "b",
+                q6: "b",
+                q7: "b",
+                q8: "b",
+                q9: "b",
+                q10: "a",
+                q11: "a",
+                q12: "b"
+            };
+            
+            let score = 0;
+            
+            // حساب النقاط
+            for (let i = 1; i <= 12; i++) {
+                const questionName = "q" + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption && selectedOption.value === correctAnswers[questionName]) {
+                    score++;
+                }
+            }
+            
+            // عرض النتيجة
+            document.getElementById("score").textContent = score;
+            const resultMessage = document.getElementById("result-message");
+            
+            if (score >= 10) {
+                resultMessage.textContent = "ممتاز! لديك معرفة رائعة بالمجموعة الشمسية.";
+            } else if (score >= 7) {
+                resultMessage.textContent = "جيد جدًا! معرفتك بالمجموعة الشمسية جيدة.";
+            } else if (score >= 5) {
+                resultMessage.textContent = "ليس سيئًا! يمكنك تحسين معرفتك بدراسة المزيد عن المجموعة الشمسية.";
+            } else {
+                resultMessage.textContent = "تحتاج إلى دراسة أكثر عن المجموعة الشمسية. حاول مرة أخرى!";
+            }
+            
+            document.getElementById("quiz-result").style.display = "block";
+            
+            // التمرير إلى النتيجة
+            document.getElementById("quiz-result").scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
